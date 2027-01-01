@@ -50,6 +50,11 @@ function App() {
   };
 
   useEffect(() => {
+    document.body.style.backgroundColor = darkMode ? '#0f172a' : '#f5fbff';
+    document.documentElement.style.backgroundColor = darkMode ? '#0f172a' : '#f5fbff';
+  }, [darkMode]);
+
+  useEffect(() => {
     const sections = navItems
       .map((item) => document.getElementById(item.toLowerCase()))
       .filter(Boolean);
