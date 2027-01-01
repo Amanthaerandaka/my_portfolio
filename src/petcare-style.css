@@ -44,6 +44,14 @@ main, .footer { position: relative; z-index: 1; }
 .theme-transition { position: fixed; z-index: 15; top: 51px; right: max(24px, calc((100vw - 1104px) / 2 + 126px)); width: 18px; height: 18px; border-radius: 50%; pointer-events: none; opacity: 0; background: var(--teal); box-shadow: 0 0 0 0 rgba(42,157,143,.25); transform: translate(50%, -50%) scale(0); }
 .theme-transition.active { animation: themeReveal .72s cubic-bezier(.2,.75,.2,1) both; }
 @keyframes themeReveal { 0% { opacity: .18; transform: translate(50%, -50%) scale(0); box-shadow: 0 0 0 0 rgba(42,157,143,.3); } 32% { opacity: .2; } 100% { opacity: 0; transform: translate(50%, -50%) scale(145); box-shadow: 0 0 0 35px rgba(42,157,143,0); } }
+@supports (view-transition-name: root) {
+  ::view-transition-group(root) { animation-duration: .68s; animation-timing-function: cubic-bezier(.2,.75,.2,1); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .68s; animation-timing-function: cubic-bezier(.2,.75,.2,1); mix-blend-mode: normal; }
+  ::view-transition-old(root) { animation-name: themeViewOld; }
+  ::view-transition-new(root) { animation-name: themeViewNew; }
+}
+@keyframes themeViewOld { to { opacity: 0; filter: blur(2px); } }
+@keyframes themeViewNew { from { opacity: 0; filter: blur(2px); } to { opacity: 1; filter: blur(0); } }
 .container { width: min(1160px, 100%); margin: auto; padding-left: 28px; padding-right: 28px; }
 .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 16px; z-index: 20; width: min(1160px, calc(100% - 40px)); margin: 16px auto 0; border: 1px solid rgba(255,255,255,.42); border-radius: 24px; background: linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.34) 52%, rgba(215,232,241,.48)); box-shadow: 0 20px 55px rgba(16,42,67,.14), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(47,128,173,.12); backdrop-filter: blur(30px) saturate(1.75) brightness(1.04); -webkit-backdrop-filter: blur(30px) saturate(1.75) brightness(1.04); overflow: hidden; transition: background .65s ease, border-color .65s ease, box-shadow .65s ease; }
 .nav::before { content: ''; position: absolute; inset: 2px; border: 1px solid rgba(255,255,255,.28); border-radius: 22px; pointer-events: none; background: linear-gradient(118deg, rgba(255,255,255,.5), transparent 27%, rgba(255,255,255,.08) 54%, rgba(47,128,173,.1)); }
