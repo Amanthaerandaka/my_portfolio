@@ -40,6 +40,7 @@ function App() {
   const [contactStatus, setContactStatus] = useState('');
   const menuButtonRef = useRef(null);
   const navigationLockRef = useRef(0);
+  const navigationTargetRef = useRef(null);
   const closeMenu = () => setMenuOpen(false);
   const handleNavClick = (event, sectionId) => {
     event.preventDefault();
@@ -48,7 +49,8 @@ function App() {
 
     setActiveSection(sectionId);
     closeMenu();
-    navigationLockRef.current = Date.now() + 900;
+    navigationTargetRef.current = sectionId;
+    navigationLockRef.current = Date.now() + 1400;
     window.history.replaceState(null, '', `#${sectionId}`);
     section.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -144,6 +146,23 @@ function App() {
 
     const updateActiveSection = () => {
       setScrolled(window.scrollY > 24);
+
+      const navigationTarget = navigationTargetRef.current;
+      if (navigationTarget) {
+        const targetElement = document.getElementById(navigationTarget);
+        const targetTop = targetElement?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
+        const reachedTarget = navigationTarget === 'home'
+          ? targetTop <= 8
+          : Math.abs(targetTop - 120) <= 14;
+
+        if (!reachedTarget && Date.now() < navigationLockRef.current) {
+          setActiveSection(navigationTarget);
+          return;
+        }
+
+        navigationTargetRef.current = null;
+      }
+
       setActiveSection(getCurrentSection());
     };
 
