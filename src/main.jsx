@@ -89,10 +89,10 @@ function App() {
       <div className={`theme-transition ${themeAnimating ? 'active' : ''}`} aria-hidden="true" />
       <nav className={`nav container ${scrolled ? 'scrolled' : ''}`}>
         <a className="brand" href="#home" onClick={(event) => handleNavClick(event, 'home')}><span className="brand-mark">A</span><span className="brand-name">AMANTHA</span></a>
-        <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
+        <button className="menu-button" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen} aria-controls="site-navigation">
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
-        <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
+        <div id="site-navigation" className={`nav-links ${menuOpen ? 'open' : ''}`}>
           {navItems.map((item) => {
             const sectionId = item.toLowerCase();
             return <a key={item} className={activeSection === sectionId ? 'active' : ''} href={`#${sectionId}`} aria-current={activeSection === sectionId ? 'page' : undefined} onClick={(event) => handleNavClick(event, sectionId)}>{item}</a>;
