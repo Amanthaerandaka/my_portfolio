@@ -21,10 +21,10 @@ const backgroundAssets = {
 const navItems = ['Home', 'About', 'Services', 'Projects', 'Contact'];
 
 const projects = [
-  { title: 'Large-Scale Tea Factory Operations & Logistics System', type: 'Enterprise operations platform', tech: ['C#', 'WPF', 'SQL Server', 'T-SQL'], tag: 'Enterprise software', placeholder: true },
-  { title: 'Microfinance Management Application', type: 'Loan and repayment workflows', tech: ['C#', 'XAML / WPF', 'MVVM', 'SQL Server', 'T-SQL'], tag: 'FinTech systems', placeholder: true },
+  { title: 'Large-Scale Tea Factory Operations & Logistics System', type: 'Enterprise operations platform', tech: ['C#', 'WPF', 'SQL Server', 'T-SQL'], tag: 'Enterprise software', image: asset('web.webp') },
+  { title: 'Microfinance Management Application', type: 'Loan and repayment workflows', tech: ['C#', 'XAML / WPF', 'MVVM', 'SQL Server', 'T-SQL'], tag: 'FinTech systems', image: asset('game.webp') },
   { title: 'Regulated Materials & Explosives POS System', type: 'Secure POS and inventory tracking', tech: ['C#', 'WPF / MVVM', 'SQL Server', 'T-SQL', 'Inno Setup'], tag: 'Specialized POS', placeholder: true },
-  { title: 'Enterprise Web & Cross-Platform Mobile Applications', type: 'Dashboards and mobile reporting', tech: ['React', 'React Native', 'REST APIs', 'Node.js', 'MongoDB'], tag: 'Web & mobile', placeholder: true },
+  { title: 'Enterprise Web & Cross-Platform Mobile Applications', type: 'Dashboards and mobile reporting', tech: ['React', 'React Native', 'REST APIs', 'Node.js', 'MongoDB'], tag: 'Web & mobile', image: asset('app-design.webp') },
   { title: 'Ama Notch — Windows Productivity Utility', type: 'Native desktop companion for system health, focus, files, media and everyday workflows', tech: ['C++17', 'Win32', 'Direct2D / DirectWrite', 'Windows APIs', 'Core Audio', 'Media Foundation', 'CMake'], tag: 'Desktop productivity', image: asset('ama-notch-hero-art.png') },
   { title: 'Heritance Kandalama Hotel Website', type: 'Responsive hotel web experience', tech: ['HTML', 'CSS', 'JavaScript'], tag: 'Web development', placeholder: true },
   { title: 'Flower Shop Management System', type: 'Management and order workflows', tech: ['HTML', 'CSS', 'PHP', 'MySQL'], tag: 'Web application', placeholder: true },
