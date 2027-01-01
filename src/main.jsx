@@ -126,8 +126,8 @@ function App() {
   };
 
   useEffect(() => {
-    document.body.style.backgroundColor = darkMode ? '#0f172a' : '#f5fbff';
-    document.documentElement.style.backgroundColor = darkMode ? '#0f172a' : '#f5fbff';
+    document.body.style.backgroundColor = darkMode ? '#0f172a' : '#f5edd9';
+    document.documentElement.style.backgroundColor = darkMode ? '#0f172a' : '#f5edd9';
     try {
       window.localStorage.setItem('portfolio-theme', darkMode ? 'dark' : 'youth');
     } catch {
