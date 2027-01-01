@@ -262,7 +262,7 @@ function App() {
         <span className="ambient-orb ambient-gold" />
       </div>
       <div className={`theme-transition ${themeAnimating ? 'active' : ''}`} aria-hidden="true" />
-      <nav className={`nav container ${scrolled ? 'scrolled' : ''}`}>
+      <nav className={`nav container ${scrolled ? 'scrolled' : ''} ${menuOpen ? 'menu-open' : ''}`}>
         <a className="brand" href="#home" onClick={(event) => handleNavClick(event, 'home')}><span className="brand-mark">A</span><span className="brand-name">AMANTHA</span></a>
         <button ref={menuButtonRef} className="menu-button" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="site-navigation">
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
