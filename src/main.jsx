@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowUp, ArrowUpRight, Mail, Menu, X, Code2, Palette, Database, Sparkles, Moon, Sun } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Mail, Menu, X, Code2, Palette, Database, Sparkles, Moon, Sun, Gamepad2, GitBranch, Smartphone, Cloud, Terminal, Globe2, Package, ShieldCheck, Braces } from 'lucide-react';
 import './petcare-style.css';
 
-const skills = ['C#', 'WPF / XAML', 'SQL Server', 'T-SQL', 'React', 'React Native', 'Node.js', 'MongoDB', 'HTML', 'CSS', 'JavaScript', 'Git', 'AWS', 'Azure'];
+const skills = [
+  ['C#', Code2], ['C', Terminal], ['WPF / XAML', Palette], ['MVVM', ShieldCheck],
+  ['SQL Server', Database], ['T-SQL', Database], ['React', Code2], ['React Native', Smartphone],
+  ['Node.js', Terminal], ['REST APIs', Globe2], ['MongoDB', Database], ['HTML', Braces],
+  ['CSS', Palette], ['JavaScript', Braces], ['PHP', Code2], ['MySQL', Database],
+  ['Git', GitBranch], ['Unity', Gamepad2], ['AWS', Cloud], ['Azure', Cloud], ['Inno Setup', Package],
+];
 const asset = (file) => `${import.meta.env.BASE_URL}images/${file}`;
 const resumeUrl = `${import.meta.env.BASE_URL}Amantha-Erandaka-Resume.pdf`;
 const backgroundAssets = {
@@ -14,9 +20,13 @@ const backgroundAssets = {
 const navItems = ['Home', 'About', 'Services', 'Projects', 'Contact'];
 
 const projects = [
-  { title: 'Tea Factory Operations Platform', type: 'C# / WPF / SQL Server', image: asset('web.webp'), tag: 'Enterprise software' },
-  { title: 'Microfinance Management System', type: 'C# / WPF / MVVM / T-SQL', image: asset('game.webp'), tag: 'Desktop systems' },
-  { title: 'Web & Mobile Applications', type: 'React / React Native / Node.js', image: asset('app-design.webp'), tag: 'Full-stack' },
+  { title: 'Large-Scale Tea Factory Operations & Logistics System', type: 'Enterprise operations platform', tech: ['C#', 'WPF', 'SQL Server', 'T-SQL'], tag: 'Enterprise software', placeholder: true },
+  { title: 'Microfinance Management Application', type: 'Loan and repayment workflows', tech: ['C#', 'XAML / WPF', 'MVVM', 'SQL Server', 'T-SQL'], tag: 'FinTech systems', placeholder: true },
+  { title: 'Regulated Materials & Explosives POS System', type: 'Secure POS and inventory tracking', tech: ['C#', 'WPF / MVVM', 'SQL Server', 'T-SQL', 'Inno Setup'], tag: 'Specialized POS', placeholder: true },
+  { title: 'Enterprise Web & Cross-Platform Mobile Applications', type: 'Dashboards and mobile reporting', tech: ['React', 'React Native', 'REST APIs', 'Node.js', 'MongoDB'], tag: 'Web & mobile', placeholder: true },
+  { title: 'Heritance Kandalama Hotel Website', type: 'Responsive hotel web experience', tech: ['HTML', 'CSS', 'JavaScript'], tag: 'Web development', placeholder: true },
+  { title: 'Flower Shop Management System', type: 'Management and order workflows', tech: ['HTML', 'CSS', 'PHP', 'MySQL'], tag: 'Web application', placeholder: true },
+  { title: 'Nethu Book Shop Order Management System', type: 'Book shop ordering solution', tech: ['HTML', 'CSS', 'PHP', 'MySQL'], tag: 'Web application', placeholder: true },
 ];
 
 const getInitialTheme = () => {
@@ -41,7 +51,51 @@ function App() {
   const menuButtonRef = useRef(null);
   const navigationLockRef = useRef(0);
   const navigationTargetRef = useRef(null);
+  const scrollAnimationRef = useRef(null);
+  const scrollBehaviorRef = useRef(null);
   const closeMenu = () => setMenuOpen(false);
+  const stopScrollAnimation = () => {
+    if (scrollAnimationRef.current !== null) {
+      window.cancelAnimationFrame(scrollAnimationRef.current);
+      scrollAnimationRef.current = null;
+    }
+    if (scrollBehaviorRef.current !== null) {
+      document.documentElement.style.scrollBehavior = scrollBehaviorRef.current;
+      scrollBehaviorRef.current = null;
+    }
+  };
+  const animateToSection = (section) => {
+    const targetTop = Math.max(0, section.getBoundingClientRect().top + window.scrollY - 120);
+    stopScrollAnimation();
+
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      window.scrollTo({ top: targetTop, behavior: 'auto' });
+      return;
+    }
+
+    const startTop = window.scrollY;
+    const distance = targetTop - startTop;
+    const duration = Math.min(520, Math.max(300, Math.abs(distance) * 0.16));
+    const startTime = performance.now();
+    scrollBehaviorRef.current = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
+
+    const step = (now) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - ((1 - progress) ** 3);
+      window.scrollTo({ top: startTop + (distance * eased), behavior: 'auto' });
+
+      if (progress < 1) {
+        scrollAnimationRef.current = window.requestAnimationFrame(step);
+      } else {
+        scrollAnimationRef.current = null;
+        document.documentElement.style.scrollBehavior = scrollBehaviorRef.current ?? '';
+        scrollBehaviorRef.current = null;
+      }
+    };
+
+    scrollAnimationRef.current = window.requestAnimationFrame(step);
+  };
   const handleNavClick = (event, sectionId) => {
     event.preventDefault();
     const section = document.getElementById(sectionId);
@@ -52,7 +106,7 @@ function App() {
     navigationTargetRef.current = sectionId;
     navigationLockRef.current = Date.now() + 1400;
     window.history.replaceState(null, '', `#${sectionId}`);
-    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    animateToSection(section);
   };
   const handleContactSubmit = (event) => {
     event.preventDefault();
@@ -117,14 +171,19 @@ function App() {
     const handleResize = () => {
       if (window.innerWidth > 900) setMenuOpen(false);
     };
+    const handleUserScrollIntent = () => stopScrollAnimation();
 
     document.addEventListener('keydown', handleKeyDown);
     document.addEventListener('pointerdown', handleOutsidePointer);
     window.addEventListener('resize', handleResize);
+    window.addEventListener('wheel', handleUserScrollIntent, { passive: true });
+    window.addEventListener('touchstart', handleUserScrollIntent, { passive: true });
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('pointerdown', handleOutsidePointer);
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('wheel', handleUserScrollIntent);
+      window.removeEventListener('touchstart', handleUserScrollIntent);
     };
   }, [menuOpen]);
 
@@ -262,11 +321,11 @@ function App() {
 
         <section id="projects" className="projects section-pad">
           <div className="container"><div className="section-heading"><div><p className="section-label">03 / Selected work</p><h2>Systems I&apos;ve<br /><em>helped shape.</em></h2></div><a className="text-link" href="https://github.com/amanthaerandaka" target="_blank" rel="noreferrer">View GitHub <span>↗</span></a></div>
-            <div className="project-grid">{projects.map((project, index) => <article className={`project-card project-${index + 1}`} key={project.title}><div className="project-image"><img src={project.image} alt={project.title} loading="lazy" decoding="async" /><span>{project.tag}</span></div><div className="project-info"><div><h3>{project.title}</h3><p>{project.type}</p></div><a href="#contact" onClick={(event) => handleNavClick(event, 'contact')} aria-label={`Ask about ${project.title}`}><ArrowUpRight size={20} /></a></div></article>)}</div>
+            <div className="project-grid">{projects.map((project, index) => <article className={`project-card project-${index + 1}`} key={project.title}><div className="project-image">{project.placeholder ? <div className="project-placeholder"><span>Project preview</span><strong>{project.title}</strong><small>Screenshot coming soon</small></div> : <img src={project.image} alt={project.title} loading="lazy" decoding="async" />}<span>{project.tag}</span></div><div className="project-info"><div><h3>{project.title}</h3><p>{project.type}</p><div className="project-tech">{project.tech.map((technology) => <span key={technology}>{technology}</span>)}</div></div><a href="#contact" onClick={(event) => handleNavClick(event, 'contact')} aria-label={`Ask about ${project.title}`}><ArrowUpRight size={20} /></a></div></article>)}</div>
           </div>
         </section>
 
-        <section className="container skills section-pad"><div className="skills-panel"><div><p className="section-label">04 / Toolkit</p><h2>Learning,<br /><em>always.</em></h2></div><div className="skill-list">{skills.map((skill) => <span key={skill}>{skill}</span>)}</div></div></section>
+        <section className="container skills section-pad"><div className="skills-panel"><div><p className="section-label">04 / Toolkit</p><h2>Learning,<br /><em>always.</em></h2></div><div className="skill-list">{skills.map(([label, Icon]) => <span key={label} title={label}><Icon size={17} aria-hidden="true" /><b>{label}</b></span>)}</div></div></section>
 
         <section id="contact" className="contact section-pad"><div className="container contact-inner"><div><p className="section-label">05 / Get in touch</p><h2>Have an idea?<br /><em>Let&apos;s talk.</em></h2><p className="contact-text">I&apos;m open to conversations about creative projects, collaborations and opportunities.</p><a className="contact-email" href="mailto:amanthaerandaka@gmail.com">amanthaerandaka@gmail.com <ArrowUpRight size={20} /></a></div><div className="contact-form-wrap"><form className="contact-form" onSubmit={handleContactSubmit}><div className="form-row"><label><span>Name</span><input name="name" type="text" placeholder="Your name" required /></label><label><span>Email</span><input name="email" type="email" placeholder="you@example.com" required /></label></div><label><span>Message</span><textarea name="message" rows="4" placeholder="Tell me about your idea..." required /></label><button className="button button-primary" type="submit">Send via email <ArrowUpRight size={17} /></button><p className="contact-form-note" aria-live="polite">{contactStatus || 'Your email app will open with the message ready to send.'}</p><a className="contact-form-fallback" href="mailto:amanthaerandaka@gmail.com">Or email me directly</a></form></div></div></section>
       </main>
