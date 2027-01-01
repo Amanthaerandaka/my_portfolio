@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Amantha logo">
+  <circle cx="32" cy="32" r="29" fill="#f5fbff" stroke="#2f80ad" stroke-width="2.5"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#2f80ad" stroke-opacity=".32" stroke-width="1.5"/>
+  <text x="32" y="41" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#102a43">A</text>
+  <circle cx="51" cy="13" r="4" fill="#e99a3d"/>
+</svg>
