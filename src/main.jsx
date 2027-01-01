@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { flushSync } from 'react-dom';
 import { ArrowUp, ArrowUpRight, Mail, Menu, X, Code2, Palette, Database, Sparkles, Moon, Sun, Gamepad2, GitBranch, Smartphone, Cloud, Terminal, Globe2, Package, ShieldCheck, Braces } from 'lucide-react';
 import './petcare-style.css';
 
@@ -53,6 +54,7 @@ function App() {
   const navigationTargetRef = useRef(null);
   const scrollAnimationRef = useRef(null);
   const scrollBehaviorRef = useRef(null);
+  const themeTransitionRef = useRef(false);
   const closeMenu = () => setMenuOpen(false);
   const stopScrollAnimation = () => {
     if (scrollAnimationRef.current !== null) {
@@ -120,9 +122,31 @@ function App() {
     window.location.href = `mailto:amanthaerandaka@gmail.com?subject=${subject}&body=${body}`;
   };
   const toggleTheme = () => {
+    if (themeTransitionRef.current) return;
+
+    themeTransitionRef.current = true;
+    const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const finishTransition = () => {
+      themeTransitionRef.current = false;
+      setThemeAnimating(false);
+    };
+    const changeTheme = () => flushSync(() => setDarkMode((current) => !current));
+
+    if (prefersReducedMotion) {
+      changeTheme();
+      finishTransition();
+      return;
+    }
+
+    if (typeof document.startViewTransition === 'function') {
+      const transition = document.startViewTransition(changeTheme);
+      transition.finished.then(finishTransition, finishTransition);
+      return;
+    }
+
     setThemeAnimating(true);
-    setDarkMode((current) => !current);
-    window.setTimeout(() => setThemeAnimating(false), 720);
+    changeTheme();
+    window.setTimeout(finishTransition, 720);
   };
 
   useEffect(() => {
