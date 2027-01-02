@@ -13,6 +13,11 @@ const skills = [
 ];
 const asset = (file) => `${import.meta.env.BASE_URL}images/${file}`;
 const resumeUrl = `${import.meta.env.BASE_URL}Amantha-Erandaka-Resume.pdf`;
+const SocialIcon = ({ type }) => {
+  if (type === 'facebook') return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V4a19 19 0 0 0-2.4-.1c-2.4 0-4 1.5-4 4.1V10H8v3h2.4v8h3.1Z" /></svg>;
+  if (type === 'instagram') return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="17.5" cy="6.6" r="1.1" fill="currentColor" /></svg>;
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8Z" /><path fill="none" stroke="var(--cream)" strokeWidth="1.5" strokeLinejoin="round" d="m10 15.6 5.2-3.6L10 8.4v7.2Z" /></svg>;
+};
 const backgroundAssets = {
   light: asset('portfolio-background-light.webp'),
   youth: asset('portfolio-background-youth.webp'),
@@ -341,6 +346,9 @@ function App() {
             <div className="socials">
               <a href="https://github.com/amanthaerandaka" target="_blank" rel="noreferrer" aria-label="GitHub" className="brand-icon">GH</a>
               <a href="https://www.linkedin.com/in/amantha-erandaka/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="brand-icon">in</a>
+              <a href="https://web.facebook.com/amantha.erandaka/?_rdc=1&_rdr" target="_blank" rel="noreferrer" aria-label="Facebook"><SocialIcon type="facebook" /></a>
+              <a href="https://www.instagram.com/amantha.erandaka/" target="_blank" rel="noreferrer" aria-label="Instagram"><SocialIcon type="instagram" /></a>
+              <a href="https://youtube.com/@amanthalk" target="_blank" rel="noreferrer" aria-label="YouTube"><SocialIcon type="youtube" /></a>
               <a href="mailto:amanthaerandaka@gmail.com" aria-label="Email"><Mail size={19} /></a>
             </div>
           </div>
@@ -348,7 +356,7 @@ function App() {
             <div className="orb orb-one" /><div className="orb orb-two" />
             <div className="portrait-wrap"><img src={asset('profile-suit.webp')} alt="Amantha Erandaka in a suit" fetchPriority="high" decoding="async" /></div>
             <div className="floating-card card-top"><span className="status-dot" /> Building the future</div>
-            <div className="floating-card card-bottom"><strong>3+</strong><span>creative<br />directions</span></div>
+            <div className="floating-card card-bottom"><strong>9+</strong><span>featured<br />projects</span></div>
           </div>
         </section>
 
