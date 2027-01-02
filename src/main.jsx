@@ -126,7 +126,7 @@ function App() {
     const email = formData.get('email');
     const message = formData.get('message');
     const fallbackSubject = encodeURIComponent(`Portfolio enquiry from ${name}`);
-    const fallbackBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage / Details:\n${message}`);
+    const fallbackBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
     const preparedGmailUrl = `${emailComposeUrl}&su=${fallbackSubject}&body=${fallbackBody}`;
     setContactFallbackUrl(preparedGmailUrl);
     setContactStatus('Gmail draft opened. Click Send in Gmail to deliver your message.');
