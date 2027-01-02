@@ -13,7 +13,7 @@ const skills = [
 ];
 const asset = (file) => `${import.meta.env.BASE_URL}images/${file}`;
 const resumeUrl = `${import.meta.env.BASE_URL}Amantha-Erandaka-Resume.pdf`;
-const emailComposeUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=amanthaerandaka%40gmail.com';
+const emailComposeUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=ceybaseamantha%40gmail.com';
 const SocialIcon = ({ type }) => {
   if (type === 'facebook') return <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V4a19 19 0 0 0-2.4-.1c-2.4 0-4 1.5-4 4.1V10H8v3h2.4v8h3.1Z" /></svg>;
   if (type === 'instagram') return <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" strokeWidth="1.8" /><circle cx="17.5" cy="6.6" r="1.1" fill="currentColor" /></svg>;
@@ -58,6 +58,7 @@ function App() {
   const [scrolled, setScrolled] = useState(false);
   const [contactStatus, setContactStatus] = useState('');
   const [contactSending, setContactSending] = useState(false);
+  const [contactFallbackUrl, setContactFallbackUrl] = useState(emailComposeUrl);
   const menuButtonRef = useRef(null);
   const navigationLockRef = useRef(0);
   const navigationTargetRef = useRef(null);
@@ -125,11 +126,15 @@ function App() {
     const name = formData.get('name');
     const email = formData.get('email');
     const message = formData.get('message');
+    const fallbackSubject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+    const fallbackBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    const preparedGmailUrl = `${emailComposeUrl}&su=${fallbackSubject}&body=${fallbackBody}`;
+    setContactFallbackUrl(preparedGmailUrl);
     setContactSending(true);
     setContactStatus('Sending your message...');
 
     try {
-      const response = await fetch('https://formsubmit.co/ajax/amanthaerandaka@gmail.com', {
+      const response = await fetch('https://formsubmit.co/ajax/ceybaseamantha@gmail.com', {
         method: 'POST',
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -141,11 +146,15 @@ function App() {
         }),
       });
 
-      if (!response.ok) throw new Error('Unable to send the message');
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.success === false || result?.success === 'false') {
+        throw new Error('Unable to send the message');
+      }
       event.currentTarget.reset();
+      setContactFallbackUrl(emailComposeUrl);
       setContactStatus('Message sent successfully. Thank you!');
     } catch {
-      setContactStatus('Could not send online. Please use the direct email link below.');
+      setContactStatus('Online delivery was unavailable. Your message is ready in the Gmail draft below.');
     } finally {
       setContactSending(false);
     }
@@ -383,7 +392,7 @@ function App() {
 
         <section className="container skills section-pad"><div className="skills-panel"><div><p className="section-label">04 / Toolkit</p><h2>Learning,<br /><em>always.</em></h2></div><div className="skill-list">{skills.map(([label, Icon]) => <span key={label} title={label}><Icon size={17} aria-hidden="true" /><b>{label}</b></span>)}</div></div></section>
 
-        <section id="contact" className="contact section-pad"><div className="container contact-inner"><div><p className="section-label">05 / Get in touch</p><h2>Have an idea?<br /><em>Let&apos;s talk.</em></h2><p className="contact-text">I&apos;m open to conversations about creative projects, collaborations and opportunities.</p><a className="contact-email" href={emailComposeUrl} target="_blank" rel="noreferrer">amanthaerandaka@gmail.com <ArrowUpRight size={20} /></a></div><div className="contact-form-wrap"><form className="contact-form" onSubmit={handleContactSubmit}><div className="form-row"><label><span>Name</span><input name="name" type="text" placeholder="Your name" required /></label><label><span>Email</span><input name="email" type="email" placeholder="you@example.com" required /></label></div><label><span>Message</span><textarea name="message" rows="4" placeholder="Tell me about your idea..." required /></label><button className="button button-primary" type="submit" disabled={contactSending} aria-busy={contactSending}>{contactSending ? 'Sending...' : 'Send message'} <ArrowUpRight size={17} /></button><p className="contact-form-note" aria-live="polite">{contactStatus || 'Your message will be delivered to my email.'}</p><a className="contact-form-fallback" href={emailComposeUrl} target="_blank" rel="noreferrer">Or email me directly</a></form></div></div></section>
+        <section id="contact" className="contact section-pad"><div className="container contact-inner"><div><p className="section-label">05 / Get in touch</p><h2>Have an idea?<br /><em>Let&apos;s talk.</em></h2><p className="contact-text">I&apos;m open to conversations about creative projects, collaborations and opportunities.</p><a className="contact-email" href={emailComposeUrl} target="_blank" rel="noreferrer">ceybaseamantha@gmail.com <ArrowUpRight size={20} /></a></div><div className="contact-form-wrap"><form className="contact-form" onSubmit={handleContactSubmit}><div className="form-row"><label><span>Name</span><input name="name" type="text" placeholder="Your name" required /></label><label><span>Email</span><input name="email" type="email" placeholder="you@example.com" required /></label></div><label><span>Message</span><textarea name="message" rows="4" placeholder="Tell me about your idea..." required /></label><button className="button button-primary" type="submit" disabled={contactSending} aria-busy={contactSending}>{contactSending ? 'Sending...' : 'Send message'} <ArrowUpRight size={17} /></button><p className="contact-form-note" aria-live="polite">{contactStatus || 'Your message will be delivered to my email.'}</p><a className="contact-form-fallback" href={contactFallbackUrl} target="_blank" rel="noreferrer">{contactStatus ? 'Open prepared Gmail draft' : 'Or email me directly'}</a></form></div></div></section>
       </main>
       <footer className="footer">
         <div className="footer-inner container">
