@@ -277,7 +277,8 @@ main, .footer { position: relative; z-index: 1; }
 .site-shell.youth-mode .button-secondary:hover { color: #805615; background: #fffaf0; border-color: #b98532; }
 .site-shell.youth-mode .skill-list span:hover { border-color: #b98532; box-shadow: 0 8px 18px rgba(185,133,50,.16); }
 .site-shell.dark-mode .eyebrow { background: rgba(20,33,61,.72); border-color: rgba(42,157,143,.55); }
-.site-shell.dark-mode .socials a { background: rgba(20,33,61,.72); border-color: rgba(148,163,184,.3); color: #cbd5e1; }
+.site-shell.dark-mode .socials a { width: 44px; height: 44px; border-radius: 14px; background: rgba(20,33,61,.72); border-color: rgba(148,163,184,.3); color: #cbd5e1; box-shadow: 0 6px 16px rgba(0,0,0,.16); }
+.site-shell.dark-mode .socials .brand-icon { font-size: 13px; letter-spacing: .2px; }
 .site-shell.dark-mode .floating-card { background: rgba(20,33,61,.92); border-color: rgba(148,163,184,.3); color: #f8fafc; }
 .site-shell.dark-mode .card-bottom span { color: #cbd5e1; }
 .site-shell.dark-mode .about-detail-card { border-color: rgba(148,163,184,.24); background: rgba(20,33,61,.72); box-shadow: 0 12px 28px rgba(0,0,0,.16); }

@@ -57,7 +57,6 @@ function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [scrolled, setScrolled] = useState(false);
   const [contactStatus, setContactStatus] = useState('');
-  const [contactSending, setContactSending] = useState(false);
   const [contactFallbackUrl, setContactFallbackUrl] = useState(emailComposeUrl);
   const menuButtonRef = useRef(null);
   const navigationLockRef = useRef(0);
@@ -120,7 +119,7 @@ function App() {
     window.history.replaceState(null, '', `#${sectionId}`);
     animateToSection(section);
   };
-  const handleContactSubmit = async (event) => {
+  const handleContactSubmit = (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const name = formData.get('name');
@@ -130,34 +129,8 @@ function App() {
     const fallbackBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
     const preparedGmailUrl = `${emailComposeUrl}&su=${fallbackSubject}&body=${fallbackBody}`;
     setContactFallbackUrl(preparedGmailUrl);
-    setContactSending(true);
-    setContactStatus('Sending your message...');
-
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/ceybaseamantha@gmail.com', {
-        method: 'POST',
-        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name,
-          email,
-          message,
-          _subject: `Portfolio enquiry from ${name}`,
-          _template: 'table',
-        }),
-      });
-
-      const result = await response.json().catch(() => null);
-      if (!response.ok || result?.success === false || result?.success === 'false') {
-        throw new Error('Unable to send the message');
-      }
-      event.currentTarget.reset();
-      setContactFallbackUrl(emailComposeUrl);
-      setContactStatus('Message sent successfully. Thank you!');
-    } catch {
-      setContactStatus('Online delivery was unavailable. Your message is ready in the Gmail draft below.');
-    } finally {
-      setContactSending(false);
-    }
+    setContactStatus('Gmail draft opened. Click Send in Gmail to deliver your message.');
+    window.open(preparedGmailUrl, '_blank', 'noopener,noreferrer');
   };
   const toggleTheme = () => {
     if (themeTransitionRef.current) return;
@@ -392,7 +365,7 @@ function App() {
 
         <section className="container skills section-pad"><div className="skills-panel"><div><p className="section-label">04 / Toolkit</p><h2>Learning,<br /><em>always.</em></h2></div><div className="skill-list">{skills.map(([label, Icon]) => <span key={label} title={label}><Icon size={17} aria-hidden="true" /><b>{label}</b></span>)}</div></div></section>
 
-        <section id="contact" className="contact section-pad"><div className="container contact-inner"><div><p className="section-label">05 / Get in touch</p><h2>Have an idea?<br /><em>Let&apos;s talk.</em></h2><p className="contact-text">I&apos;m open to conversations about creative projects, collaborations and opportunities.</p><a className="contact-email" href={emailComposeUrl} target="_blank" rel="noreferrer">ceybaseamantha@gmail.com <ArrowUpRight size={20} /></a></div><div className="contact-form-wrap"><form className="contact-form" onSubmit={handleContactSubmit}><div className="form-row"><label><span>Name</span><input name="name" type="text" placeholder="Your name" required /></label><label><span>Email</span><input name="email" type="email" placeholder="you@example.com" required /></label></div><label><span>Message</span><textarea name="message" rows="4" placeholder="Tell me about your idea..." required /></label><button className="button button-primary" type="submit" disabled={contactSending} aria-busy={contactSending}>{contactSending ? 'Sending...' : 'Send message'} <ArrowUpRight size={17} /></button><p className="contact-form-note" aria-live="polite">{contactStatus || 'Your message will be delivered to my email.'}</p><a className="contact-form-fallback" href={contactFallbackUrl} target="_blank" rel="noreferrer">{contactStatus ? 'Open prepared Gmail draft' : 'Or email me directly'}</a></form></div></div></section>
+        <section id="contact" className="contact section-pad"><div className="container contact-inner"><div><p className="section-label">05 / Get in touch</p><h2>Have an idea?<br /><em>Let&apos;s talk.</em></h2><p className="contact-text">I&apos;m open to conversations about creative projects, collaborations and opportunities.</p><a className="contact-email" href={emailComposeUrl} target="_blank" rel="noreferrer">ceybaseamantha@gmail.com <ArrowUpRight size={20} /></a></div><div className="contact-form-wrap"><form className="contact-form" onSubmit={handleContactSubmit}><div className="form-row"><label><span>Name</span><input name="name" type="text" placeholder="Your name" required /></label><label><span>Email</span><input name="email" type="email" placeholder="you@example.com" required /></label></div><label><span>Message</span><textarea name="message" rows="4" placeholder="Tell me about your idea..." required /></label><button className="button button-primary" type="submit">Open Gmail draft <ArrowUpRight size={17} /></button><p className="contact-form-note" aria-live="polite">{contactStatus || 'Your message will open in Gmail ready to send.'}</p><a className="contact-form-fallback" href={contactFallbackUrl} target="_blank" rel="noreferrer">Open Gmail directly</a></form></div></div></section>
       </main>
       <footer className="footer">
         <div className="footer-inner container">
