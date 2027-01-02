@@ -132,10 +132,13 @@ main, .footer { position: relative; z-index: 1; }
 .about-role { margin: 30px 0 0; color: var(--teal); font: 12px 'DM Mono', monospace; letter-spacing: .5px; line-height: 1.8; text-transform: uppercase; }
 .about-copy p, .section-heading > p, .contact-text { color: var(--slate); line-height: 1.9; font-size: 15px; margin: 0 0 22px; }
 .about-copy .text-link { margin-top: 12px; }
-.about-details { display: grid; gap: 16px; margin: 26px 0 20px; }
-.about-details > div { display: grid; gap: 4px; padding-left: 14px; border-left: 2px solid var(--teal); }
-.about-details strong { color: var(--ink); font-size: 12px; }
-.about-details span { color: var(--slate); font-size: 12px; line-height: 1.7; }
+.about-details { display: grid; gap: 13px; margin: 30px 0 22px; }
+.about-detail-card { display: grid; gap: 6px; padding: 17px 19px; border: 1px solid rgba(42,157,143,.2); border-radius: 18px; background: rgba(255,255,255,.58); box-shadow: 0 10px 24px rgba(20,33,61,.045); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.about-detail-card:hover { transform: translateY(-2px); border-color: rgba(42,157,143,.55); box-shadow: 0 14px 28px rgba(20,33,61,.08); }
+.about-detail-card.is-current { border-color: rgba(231,111,81,.42); background: linear-gradient(135deg, rgba(255,255,255,.76), rgba(255,242,232,.76)); }
+.about-detail-label { color: var(--teal); font: 11px 'DM Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
+.about-detail-card strong { color: var(--ink); font-size: clamp(17px, 2vw, 22px); line-height: 1.25; letter-spacing: -.3px; }
+.about-detail-card > span:last-child { color: var(--slate); font-size: 14px; line-height: 1.5; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; }
 .section-heading > p { max-width: 350px; margin-bottom: 4px; }
 .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 65px; }
@@ -240,6 +243,10 @@ main, .footer { position: relative; z-index: 1; }
 .site-shell.youth-mode .socials a { width: 44px; height: 44px; border-radius: 14px; border-color: rgba(185,133,50,.38); background: linear-gradient(145deg, rgba(255,250,240,.96), rgba(243,228,189,.72)); color: var(--ink); box-shadow: 0 6px 16px rgba(98,76,36,.1); font-weight: 700; }
 .site-shell.youth-mode .socials a:hover { color: #fffaf0; background: var(--coral); border-color: var(--coral); box-shadow: 0 9px 20px rgba(185,133,50,.25); }
 .site-shell.youth-mode .socials .brand-icon { font-size: 13px; letter-spacing: .2px; }
+.site-shell.youth-mode .about-detail-card { border-color: rgba(185,133,50,.3); background: rgba(255,250,240,.78); box-shadow: 0 10px 24px rgba(98,76,36,.07); }
+.site-shell.youth-mode .about-detail-card.is-current { border-color: rgba(231,111,81,.42); background: linear-gradient(135deg, rgba(255,250,240,.92), rgba(255,239,222,.82)); }
+.site-shell.youth-mode .about-detail-card strong { color: var(--ink); }
+.site-shell.youth-mode .about-detail-card > span:last-child { color: #645640; }
 .site-shell.youth-mode .floating-card { border-color: rgba(185,133,50,.24); background: rgba(255,250,240,.9); color: var(--ink); box-shadow: 0 18px 40px rgba(98,76,36,.1); }
 .site-shell.youth-mode .card-bottom span { color: var(--slate); }
 .site-shell.youth-mode .service-card, .site-shell.youth-mode .project-card, .site-shell.youth-mode .skills-panel { border-color: rgba(185,133,50,.24); background: rgba(255,250,240,.86); box-shadow: 0 12px 35px rgba(98,76,36,.08); }
@@ -273,6 +280,10 @@ main, .footer { position: relative; z-index: 1; }
 .site-shell.dark-mode .socials a { background: rgba(20,33,61,.72); border-color: rgba(148,163,184,.3); color: #cbd5e1; }
 .site-shell.dark-mode .floating-card { background: rgba(20,33,61,.92); border-color: rgba(148,163,184,.3); color: #f8fafc; }
 .site-shell.dark-mode .card-bottom span { color: #cbd5e1; }
+.site-shell.dark-mode .about-detail-card { border-color: rgba(148,163,184,.24); background: rgba(20,33,61,.72); box-shadow: 0 12px 28px rgba(0,0,0,.16); }
+.site-shell.dark-mode .about-detail-card.is-current { border-color: rgba(231,111,81,.5); background: linear-gradient(135deg, rgba(20,33,61,.86), rgba(44,38,57,.82)); }
+.site-shell.dark-mode .about-detail-card strong { color: #f8fafc; }
+.site-shell.dark-mode .about-detail-card > span:last-child { color: #cbd5e1; }
 .site-shell.dark-mode .about, .site-shell.dark-mode .projects { background: rgba(20,33,61,.42); border-color: rgba(148,163,184,.18); }
 .site-shell.dark-mode .service-card, .site-shell.dark-mode .project-card, .site-shell.dark-mode .skills-panel { background: rgba(20,33,61,.82); border-color: rgba(148,163,184,.24); }
 .site-shell.dark-mode .service-card h3, .site-shell.dark-mode .project-info h3 { color: #f8fafc; }
