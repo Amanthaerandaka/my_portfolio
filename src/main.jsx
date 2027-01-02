@@ -22,10 +22,11 @@ const navItems = ['Home', 'About', 'Services', 'Projects', 'Contact'];
 
 const projects = [
   { title: 'Large-Scale Tea Factory Operations & Logistics System', type: 'Enterprise operations platform', tech: ['C#', 'WPF', 'SQL Server', 'T-SQL'], tag: 'Enterprise software', placeholder: true },
-  { title: 'Microfinance Management Application', type: 'Loan and repayment workflows', tech: ['C#', 'XAML / WPF', 'MVVM', 'SQL Server', 'T-SQL'], tag: 'FinTech systems', image: asset('game.webp') },
+  { title: 'Microfinance Management Application', type: 'Loan and repayment workflows', tech: ['C#', 'XAML / WPF', 'MVVM', 'SQL Server', 'T-SQL'], tag: 'FinTech systems', placeholder: true },
   { title: 'Regulated Materials & Explosives POS System', type: 'Secure POS and inventory tracking', tech: ['C#', 'WPF / MVVM', 'SQL Server', 'T-SQL', 'Inno Setup'], tag: 'Specialized POS', placeholder: true },
   { title: 'Enterprise Web & Cross-Platform Mobile Applications', type: 'Dashboards and mobile reporting', tech: ['React', 'React Native', 'REST APIs', 'Node.js', 'MongoDB'], tag: 'Web & mobile', image: asset('app-design.webp') },
   { title: 'Ama Notch — Windows Productivity Utility', type: 'Native desktop companion for system health, focus, files, media and everyday workflows', tech: ['C++17', 'Win32', 'Direct2D / DirectWrite', 'Windows APIs', 'Core Audio', 'Media Foundation', 'CMake'], tag: 'Desktop productivity', image: asset('ama-notch-hero-art.png') },
+  { title: 'Unity 3D Game Prototype', type: 'Interactive gameplay and environment prototype', tech: ['Unity', 'C#'], tag: 'Game development', image: asset('game.webp') },
   { title: 'Heritance Kandalama Hotel Website', type: 'Responsive hotel web experience', tech: ['HTML', 'CSS', 'JavaScript'], tag: 'Web development', placeholder: true },
   { title: 'Flower Shop Management System', type: 'Management and order workflows', tech: ['HTML', 'CSS', 'PHP', 'MySQL'], tag: 'Web application', placeholder: true },
   { title: 'Nethu Book Shop Order Management System', type: 'Book shop ordering solution', tech: ['HTML', 'CSS', 'PHP', 'MySQL'], tag: 'Web application', image: asset('web.webp') },
@@ -50,6 +51,7 @@ function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [scrolled, setScrolled] = useState(false);
   const [contactStatus, setContactStatus] = useState('');
+  const [contactSending, setContactSending] = useState(false);
   const menuButtonRef = useRef(null);
   const navigationLockRef = useRef(0);
   const navigationTargetRef = useRef(null);
@@ -111,16 +113,36 @@ function App() {
     window.history.replaceState(null, '', `#${sectionId}`);
     animateToSection(section);
   };
-  const handleContactSubmit = (event) => {
+  const handleContactSubmit = async (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const name = formData.get('name');
     const email = formData.get('email');
     const message = formData.get('message');
-    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-    setContactStatus('Opening your email app...');
-    window.location.href = `mailto:amanthaerandaka@gmail.com?subject=${subject}&body=${body}`;
+    setContactSending(true);
+    setContactStatus('Sending your message...');
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/amanthaerandaka@gmail.com', {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: `Portfolio enquiry from ${name}`,
+          _template: 'table',
+        }),
+      });
+
+      if (!response.ok) throw new Error('Unable to send the message');
+      event.currentTarget.reset();
+      setContactStatus('Message sent successfully. Thank you!');
+    } catch {
+      setContactStatus('Could not send online. Please use the direct email link below.');
+    } finally {
+      setContactSending(false);
+    }
   };
   const toggleTheme = () => {
     if (themeTransitionRef.current) return;
@@ -352,7 +374,7 @@ function App() {
 
         <section className="container skills section-pad"><div className="skills-panel"><div><p className="section-label">04 / Toolkit</p><h2>Learning,<br /><em>always.</em></h2></div><div className="skill-list">{skills.map(([label, Icon]) => <span key={label} title={label}><Icon size={17} aria-hidden="true" /><b>{label}</b></span>)}</div></div></section>
 
-        <section id="contact" className="contact section-pad"><div className="container contact-inner"><div><p className="section-label">05 / Get in touch</p><h2>Have an idea?<br /><em>Let&apos;s talk.</em></h2><p className="contact-text">I&apos;m open to conversations about creative projects, collaborations and opportunities.</p><a className="contact-email" href="mailto:amanthaerandaka@gmail.com">amanthaerandaka@gmail.com <ArrowUpRight size={20} /></a></div><div className="contact-form-wrap"><form className="contact-form" onSubmit={handleContactSubmit}><div className="form-row"><label><span>Name</span><input name="name" type="text" placeholder="Your name" required /></label><label><span>Email</span><input name="email" type="email" placeholder="you@example.com" required /></label></div><label><span>Message</span><textarea name="message" rows="4" placeholder="Tell me about your idea..." required /></label><button className="button button-primary" type="submit">Send via email <ArrowUpRight size={17} /></button><p className="contact-form-note" aria-live="polite">{contactStatus || 'Your email app will open with the message ready to send.'}</p><a className="contact-form-fallback" href="mailto:amanthaerandaka@gmail.com">Or email me directly</a></form></div></div></section>
+        <section id="contact" className="contact section-pad"><div className="container contact-inner"><div><p className="section-label">05 / Get in touch</p><h2>Have an idea?<br /><em>Let&apos;s talk.</em></h2><p className="contact-text">I&apos;m open to conversations about creative projects, collaborations and opportunities.</p><a className="contact-email" href="mailto:amanthaerandaka@gmail.com">amanthaerandaka@gmail.com <ArrowUpRight size={20} /></a></div><div className="contact-form-wrap"><form className="contact-form" onSubmit={handleContactSubmit}><div className="form-row"><label><span>Name</span><input name="name" type="text" placeholder="Your name" required /></label><label><span>Email</span><input name="email" type="email" placeholder="you@example.com" required /></label></div><label><span>Message</span><textarea name="message" rows="4" placeholder="Tell me about your idea..." required /></label><button className="button button-primary" type="submit" disabled={contactSending} aria-busy={contactSending}>{contactSending ? 'Sending...' : 'Send message'} <ArrowUpRight size={17} /></button><p className="contact-form-note" aria-live="polite">{contactStatus || 'Your message will be delivered to my email.'}</p><a className="contact-form-fallback" href="mailto:amanthaerandaka@gmail.com">Or email me directly</a></form></div></div></section>
       </main>
       <footer className="footer">
         <div className="footer-inner container">

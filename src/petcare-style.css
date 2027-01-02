@@ -194,6 +194,7 @@ main, .footer { position: relative; z-index: 1; }
 .contact-form input::placeholder, .contact-form textarea::placeholder { color: #94a3b8; }
 .contact-form input:focus, .contact-form textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(42,157,143,.18); }
 .contact-form .button { justify-self: start; border: 0; cursor: pointer; }
+.contact-form .button:disabled { cursor: wait; opacity: .7; transform: none; }
 .contact-form-note { margin: 0; color: #94a3b8; font-size: 11px; line-height: 1.5; }
 .contact-form-fallback { width: fit-content; color: var(--teal); font-size: 11px; font-weight: 700; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 .dark-mode .hero::before { background: rgba(42,157,143,.15); }
